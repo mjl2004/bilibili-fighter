@@ -1,4 +1,6 @@
-﻿from bilifighter.services.interfaces import PublisherClient
+﻿from __future__ import annotations
+
+from bilifighter.services.interfaces import PublisherClient
 
 
 class MockPublisherClient(PublisherClient):

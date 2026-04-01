@@ -30,7 +30,7 @@ class PublishStatus(str, Enum):
     PAUSED = "paused"
 
 
-@dataclass(slots=True)
+@dataclass
 class Candidate:
     id: str
     task_id: str
@@ -42,7 +42,7 @@ class Candidate:
     risk_flags: list[str] = field(default_factory=list)
 
 
-@dataclass(slots=True)
+@dataclass
 class GenerationTask:
     id: str
     video_url: str
@@ -50,7 +50,7 @@ class GenerationTask:
     created_at: datetime = field(default_factory=datetime.utcnow)
 
 
-@dataclass(slots=True)
+@dataclass
 class ReviewAction:
     candidate_id: str
     decision: DecisionType
@@ -58,7 +58,7 @@ class ReviewAction:
     publish_time_sec: int | None = None
 
 
-@dataclass(slots=True)
+@dataclass
 class PublishQueueItem:
     id: str
     task_id: str

@@ -1,4 +1,6 @@
-﻿from bilifighter.config import AppConfig
+﻿from __future__ import annotations
+
+from bilifighter.config import AppConfig
 from bilifighter.infra.generator_mock import MockCandidateGenerator, SimpleRiskEvaluator
 from bilifighter.infra.publisher_mock import MockPublisherClient
 from bilifighter.infra.repositories_memory import (
