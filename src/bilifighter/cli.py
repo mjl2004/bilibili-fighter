@@ -4,6 +4,7 @@ import argparse
 import json
 
 from bilifighter.app import AppContainer
+from bilifighter.config import load_runtime_config
 from bilifighter.domain.models import DecisionType, ReviewAction, RouteMode
 
 
@@ -13,7 +14,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_generate = sub.add_parser("generate", help="Generate candidate danmaku/comments")
     p_generate.add_argument("--video-url", required=True)
-    p_generate.add_argument("--mode", default="auto", choices=["auto", "cold", "hot", "hybrid"])
+    p_generate.add_argument("--config", default="config/runtime_config.json")
+    p_generate.add_argument("--mode", default="cold", choices=["cold"])
 
     p_review = sub.add_parser("review", help="Review and queue candidates")
     p_review.add_argument("--task-id", required=True)
@@ -31,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
 def run_generate(container: AppContainer, video_url: str, mode: str) -> None:
     task_id, route_mode, candidates = container.generation_service.generate(
         video_url=video_url,
-        target=container.config.generation_target,
+        target=container.config.app.generation_target,
         requested_mode=RouteMode(mode),
     )
     payload = {
@@ -67,7 +69,7 @@ def run_review(container: AppContainer, task_id: str, approve_all: bool) -> None
 
 
 def run_publish(container: AppContainer, task_id: str) -> None:
-    stats = container.publish_service.run_once(task_id=task_id, rate_limit=container.config.rate_limit)
+    stats = container.publish_service.run_once(task_id=task_id, rate_limit=container.config.app.rate_limit)
     print(json.dumps({"task_id": task_id, "stats": stats}, ensure_ascii=False))
 
 
@@ -79,18 +81,25 @@ def run_status(container: AppContainer, task_id: str) -> None:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
-    container = AppContainer()
 
     if args.command == "generate":
-        run_generate(container=container, video_url=args.video_url, mode=args.mode)
+        try:
+            runtime_config = load_runtime_config(args.config)
+            container = AppContainer(config=runtime_config)
+            run_generate(container=container, video_url=args.video_url, mode=args.mode)
+        except Exception as exc:
+            print(json.dumps({"error": str(exc)}, ensure_ascii=False))
         return
     if args.command == "review":
+        container = AppContainer()
         run_review(container=container, task_id=args.task_id, approve_all=args.approve_all)
         return
     if args.command == "publish":
+        container = AppContainer()
         run_publish(container=container, task_id=args.task_id)
         return
     if args.command == "status":
+        container = AppContainer()
         run_status(container=container, task_id=args.task_id)
         return
     raise ValueError(f"Unknown command: {args.command}")

@@ -1,0 +1,29 @@
+﻿{
+  "app": {
+    "generation_target": {
+      "danmaku_count": 1,
+      "comment_count": 1,
+      "variants_per_item": 0
+    },
+    "rate_limit": {
+      "danmaku_interval_sec": 20,
+      "comment_interval_sec": 120
+    }
+  },
+  "glm": {
+    "api_key": "91f6c7c717854b2db25701055a484fa7.oLhZZu3nOlgpgJmH",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "language_model": "glm-4.7-flash",
+    "vision_model": "glm-4.6v-flash",
+    "timeout_sec": 60,
+    "max_retries": 3,
+    "retry_backoff_sec": 1.2,
+    "min_request_interval_sec": 1.1
+  },
+  "cold_start": {
+    "max_frame_images": 4,
+    "cache_enabled": true,
+    "cache_ttl_sec": 900,
+    "cache_dir": ".cache/cold_start"
+  }
+}

@@ -11,7 +11,10 @@ src/bilifighter.egg-info/top_level.txt
 src/bilifighter/domain/__init__.py
 src/bilifighter/domain/models.py
 src/bilifighter/infra/__init__.py
+src/bilifighter/infra/bilibili_collector.py
+src/bilifighter/infra/generator_glm_cold.py
 src/bilifighter/infra/generator_mock.py
+src/bilifighter/infra/glm_client.py
 src/bilifighter/infra/publisher_mock.py
 src/bilifighter/infra/repositories_memory.py
 src/bilifighter/services/__init__.py

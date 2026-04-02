@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: bilifighter
-Version: 0.1.0
+Version: 0.2.1
 Summary: CLI-first framework for reviewed AI-assisted bilibili interactions
 Requires-Python: >=3.9
 Dynamic: requires-python

@@ -20,16 +20,4 @@ class ThresholdRouteDecider(RouteDecider):
         self.hot_comment_threshold = hot_comment_threshold
 
     def decide(self, video_url: str, requested_mode: RouteMode) -> RouteMode:
-        if requested_mode != RouteMode.AUTO:
-            return requested_mode
-        if (
-            self.valid_danmaku < self.cold_danmaku_threshold
-            and self.valid_comments < self.cold_comment_threshold
-        ):
-            return RouteMode.COLD
-        if (
-            self.valid_danmaku >= self.hot_danmaku_threshold
-            or self.valid_comments >= self.hot_comment_threshold
-        ):
-            return RouteMode.HOT
-        return RouteMode.HYBRID
+        return RouteMode.COLD
